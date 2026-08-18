@@ -23,14 +23,18 @@ sys.path.insert(0, ROOT)
 
 
 def main() -> None:
+    from clinical_assistant import config  # noqa: F401  (loads clinical_assistant/.env for project/location defaults)
+
     ap = argparse.ArgumentParser()
     ap.add_argument("note")
     ap.add_argument("--engine", default=None)
-    ap.add_argument("--project", default=os.getenv("GOOGLE_CLOUD_PROJECT", "privacy-ml-lab2"))
+    ap.add_argument("--project", default=os.getenv("GOOGLE_CLOUD_PROJECT"))
     ap.add_argument("--location", default=os.getenv("GOOGLE_CLOUD_LOCATION", "us-central1"))
     ap.add_argument("--user", default="physician-demo")
     args = ap.parse_args()
 
+    if not args.project:
+        sys.exit("set --project or GOOGLE_CLOUD_PROJECT (see clinical_assistant/.env)")
     note = open(args.note).read() if os.path.exists(args.note) else args.note
     engine_name = args.engine
     if not engine_name:

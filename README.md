@@ -192,9 +192,9 @@ refined (strict canary for PHI, lenient-inside-integrity-flag canary for the non
 
 ## Deploy to Agent Runtime (Agent Engine)
 
-Currently deployed (project `privacy-ml-lab2`, us-central1):
-`projects/174522850388/locations/us-central1/reasoningEngines/6113875637934489600` — display name "Clinical Assistant".
-[Console playground](https://console.cloud.google.com/vertex-ai/agents/agent-engines/locations/us-central1/agent-engines/6113875637934489600/playground?project=174522850388)
+After deploying, the engine resource name (`projects/<PROJECT_NUMBER>/locations/<REGION>/reasoningEngines/<ENGINE_ID>`)
+is written to `.agent_engine_resource` (git-ignored) and used by `scripts/query_deployed.py` and `demo/cli.py --deployed`.
+The engine appears under **Vertex AI → Agent Engines** in the Cloud Console (with a built-in playground).
 
 ```bash
 scripts/deploy_agent_engine.sh                 # create; resource name saved to .agent_engine_resource

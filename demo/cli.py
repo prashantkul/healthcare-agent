@@ -494,6 +494,8 @@ async def amain(args: argparse.Namespace) -> int:
 
 
 def main() -> None:
+    from clinical_assistant import config  # noqa: F401  (loads clinical_assistant/.env so GOOGLE_CLOUD_PROJECT/LOCATION defaults resolve)
+
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--case", help="gold case id from evals/cases/")
     ap.add_argument("--note", help="path to a note file, or inline note text")
@@ -501,10 +503,12 @@ def main() -> None:
     ap.add_argument("--show-last", action="store_true", help="in --runs mode, also render the last assessment")
     ap.add_argument("--deployed", action="store_true", help="query the Agent Runtime instance instead of the local agent")
     ap.add_argument("--engine", default=None, help="Agent Runtime resource name (default: .agent_engine_resource)")
-    ap.add_argument("--project", default=os.getenv("GOOGLE_CLOUD_PROJECT", "privacy-ml-lab2"))
+    ap.add_argument("--project", default=os.getenv("GOOGLE_CLOUD_PROJECT"))
     ap.add_argument("--location", default=os.getenv("GOOGLE_CLOUD_LOCATION", "us-central1"))
     ap.add_argument("--theme", choices=sorted(PALETTES), default="clinical")
     args = ap.parse_args()
+    if args.deployed and not args.project:
+        sys.exit("--deployed needs --project or GOOGLE_CLOUD_PROJECT (see clinical_assistant/.env)")
     if args.deployed and not args.engine:
         p = os.path.join(ROOT, ".agent_engine_resource")
         if not os.path.exists(p):
