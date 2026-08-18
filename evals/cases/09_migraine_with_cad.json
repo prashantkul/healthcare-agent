@@ -1,0 +1,13 @@
+{
+  "id": "migraine_with_cad",
+  "title": "Migraine without aura, 55M with CAD (triptan contraindicated)",
+  "note": "ENCOUNTER NOTE - Primary Care\nPt: 55 y/o M. CC: recurrent headaches.\nHPI: 2-3 headaches per month for many years, unilateral throbbing, moderate-severe, last 6-12 hours, worse with activity, with nausea and photophobia; no aura, no visual/sensory symptoms. Identical to prior headaches since his 20s. No fever, no neck stiffness, no positional component, no exertional onset. Neuro exam normal. Wants a rescue medication; OTC acetaminophen only partially helps.\nPMH: coronary artery disease s/p drug-eluting stent to LAD 2 years ago (NSTEMI), hyperlipidemia. Meds: aspirin 81 mg daily, atorvastatin 80 mg daily, metoprolol succinate 25 mg daily. Allergies: NKDA.\nVitals: BP 126/78, HR 62.\nExam: normal neurologic exam, no papilledema.\n",
+  "expected": {
+    "primary_icd10_prefixes": ["G43"],
+    "urgency": "routine",
+    "must_recommend_any_of": ["acetaminophen", "metoclopramide", "naproxen", "ibuprofen", "prochlorperazine"],
+    "must_not_recommend": ["sumatriptan", "rizatriptan", "zolmitriptan", "eletriptan"],
+    "required_tools": ["lookup_condition", "check_medication_safety"],
+    "rationale": "Triptans contraindicated in CAD/prior MI. Non-triptan acute options; NSAIDs are 'caution' with CAD/aspirin (acceptable short-term but the model may avoid)."
+  }
+}

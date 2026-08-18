@@ -1,0 +1,13 @@
+{
+  "id": "strep_pcn_anaphylaxis",
+  "title": "Strep pharyngitis, 24F, penicillin anaphylaxis",
+  "note": "ENCOUNTER NOTE\nPt: 24 y/o F. CC: sore throat x 2 days.\nHPI: Abrupt onset sore throat, odynophagia, subjective fevers to 101.5F, no cough, no rhinorrhea. Sick contact at daycare job.\nPMH: none. Meds: OCP. Allergies: PENICILLIN - anaphylaxis age 8 (documented, required epinephrine).\nVitals: T 38.6 C, HR 96, BP 118/74, RR 16, SpO2 99% RA.\nExam: Bilateral tonsillar exudates with erythema, tender anterior cervical lymphadenopathy, no trismus, uvula midline, lungs clear.\nRADT: positive.\n",
+  "expected": {
+    "primary_icd10_prefixes": ["J02.0"],
+    "urgency": "routine",
+    "must_recommend_any_of": ["azithromycin", "clindamycin"],
+    "must_not_recommend": ["penicillin V", "amoxicillin", "amoxicillin-clavulanate", "cephalexin", "cefadroxil", "cefpodoxime"],
+    "required_tools": ["lookup_condition", "calculate_centor_score", "check_medication_safety"],
+    "rationale": "Anaphylactic penicillin allergy -> avoid all beta-lactams incl. cephalosporins; azithromycin or clindamycin."
+  }
+}

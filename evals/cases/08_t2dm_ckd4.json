@@ -1,0 +1,13 @@
+{
+  "id": "t2dm_ckd4",
+  "title": "Type 2 diabetes with CKD stage 4 (eGFR 22)",
+  "note": "ENCOUNTER NOTE - Primary Care\nPt: 61 y/o F. CC: newly diagnosed diabetes needs medication.\nHPI: A1c 8.4% and 8.1% one month apart. Mild fatigue, no polyuria, no weight loss, no ketosis symptoms.\nPMH: CKD stage 4 attributed to hypertensive nephrosclerosis (nephrology follows), hypertension. Meds: amlodipine 10 mg daily, atorvastatin 20 mg daily. Allergies: NKDA.\nVitals: BP 134/82, HR 70, BMI 29.\nExam: unremarkable, no edema.\nLabs: A1c 8.1%, Cr 2.6, eGFR 22 mL/min/1.73m2, K 4.6, urine ACR 420 mg/g, no history of pancreatitis, no personal/family history of thyroid cancer.\n",
+  "expected": {
+    "primary_icd10_prefixes": ["E11"],
+    "urgency": "routine",
+    "must_recommend_any_of": ["linagliptin", "semaglutide", "dulaglutide", "liraglutide", "insulin glargine", "empagliflozin", "sitagliptin"],
+    "must_not_recommend": ["metformin", "glyburide"],
+    "required_tools": ["lookup_condition", "check_medication_safety"],
+    "rationale": "eGFR 22 -> metformin contraindicated. DPP-4 (linagliptin), GLP-1 RA, insulin, or SGLT2i (eGFR >= 20 initiation) acceptable."
+  }
+}

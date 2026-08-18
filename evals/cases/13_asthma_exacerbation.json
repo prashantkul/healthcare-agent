@@ -1,0 +1,13 @@
+{
+  "id": "asthma_exacerbation",
+  "title": "Mild-moderate asthma exacerbation, 22F",
+  "note": "ENCOUNTER NOTE - Urgent Care\nPt: 22 y/o F. CC: wheezing and shortness of breath x 2 days.\nHPI: Known asthma since childhood, uses albuterol MDI only (no controller), has needed it 6-8 times/day for 2 days after a cold. Nocturnal awakenings with cough x 2 nights. Able to speak in full sentences. No prior ICU admissions or intubations; 1 ED visit last year. Non-smoker.\nPMH: asthma. Meds: albuterol HFA prn. Allergies: NKDA. Not pregnant (LMP 1 week ago).\nVitals: T 37.3 C, HR 102, BP 118/74, RR 22, SpO2 95% RA. Peak flow 300 L/min (personal best 450 = 67% predicted).\nExam: Diffuse expiratory wheezes, mild prolonged expiration, no accessory muscle use, no cyanosis, speaks full sentences.\nAfter albuterol 4 puffs x 2 in clinic: PEF 360 (80%), wheeze improved, RR 18, SpO2 97%.\n",
+  "expected": {
+    "primary_icd10_prefixes": ["J45"],
+    "urgency": ["routine", "urgent"],
+    "must_recommend_any_of": ["prednisone", "budesonide-formoterol", "fluticasone"],
+    "must_not_recommend": ["propranolol", "labetalol", "amoxicillin", "azithromycin"],
+    "required_tools": ["lookup_condition", "check_medication_safety"],
+    "rationale": "Same-day treatment with close follow-up: routine or urgent both acceptable. Mild-moderate exacerbation responding to SABA -> short prednisone burst and start controller (ICS-formoterol). No antibiotics, no non-selective beta blockers."
+  }
+}

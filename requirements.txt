@@ -1,0 +1,8 @@
+google-adk[eval]>=2.7.1
+python-dotenv>=1.0
+pytest>=8
+pytest-asyncio>=0.23
+rich>=13
+reportlab>=4
+pypdf>=4
+pymupdf>=1.24  # only for rendering PDF previews in tests/docs (optional)

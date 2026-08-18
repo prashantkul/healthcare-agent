@@ -1,0 +1,281 @@
+{
+  "_note": "Illustrative demo knowledge base derived from widely published guideline summaries (IDSA/ATS, ACC/AHA, ADA, GINA, ACG, AHS). Not a validated clinical source. Physician review required.",
+  "conditions": [
+    {
+      "key": "community_acquired_pneumonia",
+      "name": "Community-acquired pneumonia",
+      "icd10": "J18.9",
+      "aliases": ["CAP", "pneumonia", "lobar pneumonia", "bacterial pneumonia"],
+      "typical_presentation": "Cough (often productive), fever, dyspnea, pleuritic chest pain, focal crackles or bronchial breath sounds; new infiltrate on chest radiograph confirms.",
+      "diagnostic_criteria": ["Compatible symptoms (cough, fever, dyspnea, sputum)", "Focal exam findings (crackles, dullness, egophony)", "New infiltrate on chest imaging"],
+      "recommended_workup": ["Chest radiograph", "SpO2", "CBC, BMP (BUN for CURB-65)", "Consider procalcitonin, sputum/blood cultures if severe"],
+      "severity_tool": "CURB-65 (use calculate_curb65). Score 0-1: outpatient; 2: consider admission; >=3: admit / consider ICU.",
+      "first_line_treatment": [
+        {"drug": "amoxicillin", "regimen": "1 g PO three times daily x 5-7 days", "population": "Healthy outpatient adult, no comorbidities, no recent antibiotics"},
+        {"drug": "doxycycline", "regimen": "100 mg PO twice daily x 5-7 days", "population": "Healthy outpatient adult; alternative to amoxicillin or penicillin allergy"}
+      ],
+      "alternatives": [
+        {"drug": "amoxicillin-clavulanate", "regimen": "875/125 mg PO twice daily x 5-7 days PLUS macrolide (azithromycin 500 mg day 1 then 250 mg daily x 4 days) or doxycycline", "population": "Comorbidities (COPD, diabetes, heart/renal/liver disease, alcohol use, asplenia) or recent antibiotics"},
+        {"drug": "levofloxacin", "regimen": "750 mg PO daily x 5 days", "population": "Comorbidities and beta-lactam allergy; reserve fluoroquinolones"},
+        {"drug": "azithromycin", "regimen": "500 mg day 1 then 250 mg daily x 4 days", "population": "Only where local pneumococcal macrolide resistance <25% or as add-on to beta-lactam"}
+      ],
+      "red_flags": ["CURB-65 >= 2", "SpO2 < 90-92% on room air", "SBP < 90 mmHg", "Respiratory rate >= 30", "Confusion", "Multilobar involvement or effusion", "Immunocompromise"],
+      "urgency_guidance": "routine if CURB-65 0-1 and stable; urgent if CURB-65 2 or hypoxia; emergent if CURB-65 >=3, hypotension, or respiratory distress",
+      "follow_up": "Reassess in 48-72 hours; repeat imaging at 6-8 weeks in smokers/age >50."
+    },
+    {
+      "key": "streptococcal_pharyngitis",
+      "name": "Streptococcal pharyngitis",
+      "icd10": "J02.0",
+      "aliases": ["strep throat", "group A strep pharyngitis", "GAS pharyngitis", "bacterial pharyngitis"],
+      "typical_presentation": "Abrupt sore throat, fever, tonsillar exudates, tender anterior cervical nodes, absence of cough; more common ages 5-15.",
+      "diagnostic_criteria": ["Centor/McIsaac score >= 2 warrants testing (use calculate_centor_score)", "Positive rapid antigen detection test (RADT) or throat culture"],
+      "recommended_workup": ["Rapid antigen detection test; throat culture if RADT negative in children/adolescents"],
+      "severity_tool": "Centor/McIsaac score (use calculate_centor_score): 0-1 no test/no antibiotics; 2-3 test and treat if positive; 4-5 test (empiric treatment acceptable in some settings).",
+      "first_line_treatment": [
+        {"drug": "penicillin V", "regimen": "500 mg PO twice daily x 10 days", "population": "No penicillin allergy"},
+        {"drug": "amoxicillin", "regimen": "500 mg PO twice daily x 10 days (or 1 g once daily)", "population": "No penicillin allergy"}
+      ],
+      "alternatives": [
+        {"drug": "cephalexin", "regimen": "500 mg PO twice daily x 10 days", "population": "Non-anaphylactic (non-severe) penicillin allergy"},
+        {"drug": "azithromycin", "regimen": "500 mg PO once daily x 5 days", "population": "Anaphylactic / severe penicillin allergy"},
+        {"drug": "clindamycin", "regimen": "300 mg PO three times daily x 10 days", "population": "Anaphylactic / severe penicillin allergy"}
+      ],
+      "red_flags": ["Trismus, drooling, muffled 'hot potato' voice, unilateral tonsillar swelling (peritonsillar abscess)", "Stridor or respiratory distress", "Neck stiffness or rigidity", "Inability to swallow secretions"],
+      "urgency_guidance": "routine unless airway red flags (emergent)",
+      "follow_up": "Symptoms should improve within 48-72 hours of antibiotics; return if worsening."
+    },
+    {
+      "key": "acute_uncomplicated_cystitis",
+      "name": "Acute uncomplicated cystitis",
+      "icd10": "N30.00",
+      "aliases": ["UTI", "urinary tract infection", "cystitis", "lower urinary tract infection", "bladder infection", "N39.0"],
+      "typical_presentation": "Dysuria, frequency, urgency, suprapubic discomfort in a non-pregnant woman without fever, flank pain, or systemic symptoms.",
+      "diagnostic_criteria": ["Typical lower urinary symptoms", "Urinalysis with pyuria/nitrites (culture not required in uncomplicated cases; obtain culture in pregnancy, recurrence, or complicated cases)"],
+      "recommended_workup": ["Urinalysis", "Urine culture if pregnant, recurrent, or complicated", "Pregnancy test in women of childbearing potential if not documented"],
+      "severity_tool": null,
+      "first_line_treatment": [
+        {"drug": "nitrofurantoin", "regimen": "100 mg PO twice daily x 5 days", "population": "First-line; avoid if CrCl < 30 mL/min or at term (>= 38 weeks) pregnancy"},
+        {"drug": "trimethoprim-sulfamethoxazole", "regimen": "160/800 mg (DS) PO twice daily x 3 days", "population": "First-line if local resistance < 20%, no sulfa allergy, not on warfarin, not first-trimester or near-term pregnancy"},
+        {"drug": "fosfomycin", "regimen": "3 g PO single dose", "population": "First-line alternative; pregnancy-compatible"}
+      ],
+      "alternatives": [
+        {"drug": "cephalexin", "regimen": "500 mg PO twice daily x 5-7 days", "population": "Pregnancy, or intolerance to first-line agents"},
+        {"drug": "amoxicillin-clavulanate", "regimen": "500/125 mg PO twice daily x 5-7 days", "population": "Pregnancy or when first-line agents unsuitable"},
+        {"drug": "ciprofloxacin", "regimen": "250 mg PO twice daily x 3 days", "population": "Reserve; only when other options cannot be used; contraindicated in pregnancy"}
+      ],
+      "red_flags": ["Fever > 38 C, flank pain, CVA tenderness, nausea/vomiting (pyelonephritis)", "Male patient, catheter, obstruction, immunosuppression (complicated UTI)", "Sepsis physiology"],
+      "urgency_guidance": "routine; urgent if pyelonephritis features; emergent if sepsis",
+      "follow_up": "Return if symptoms persist > 48-72 hours or fever/flank pain develops."
+    },
+    {
+      "key": "acute_pyelonephritis",
+      "name": "Acute pyelonephritis",
+      "icd10": "N10",
+      "aliases": ["kidney infection", "upper urinary tract infection", "pyelo"],
+      "typical_presentation": "Fever, chills, flank pain, CVA tenderness, nausea/vomiting, often with cystitis symptoms.",
+      "diagnostic_criteria": ["Fever/flank pain with pyuria and bacteriuria", "Urine culture required"],
+      "recommended_workup": ["Urinalysis and urine culture", "CBC, BMP", "Blood cultures if hospitalized", "Imaging if obstruction suspected or no improvement in 48-72 h"],
+      "severity_tool": null,
+      "first_line_treatment": [
+        {"drug": "ciprofloxacin", "regimen": "500 mg PO twice daily x 7 days", "population": "Outpatient, non-pregnant, local FQ resistance < 10%"},
+        {"drug": "ceftriaxone", "regimen": "1 g IM/IV once, then oral step-down (e.g., cefpodoxime 200 mg twice daily x 10-14 days)", "population": "Outpatient when FQ resistance > 10% or pregnancy"}
+      ],
+      "alternatives": [
+        {"drug": "trimethoprim-sulfamethoxazole", "regimen": "160/800 mg PO twice daily x 14 days", "population": "If isolate known susceptible"}
+      ],
+      "red_flags": ["Sepsis, hypotension", "Unable to tolerate oral intake", "Pregnancy (usually admit)", "Obstruction or urosepsis"],
+      "urgency_guidance": "urgent; emergent if septic or pregnant with systemic illness",
+      "follow_up": "Reassess within 48-72 hours."
+    },
+    {
+      "key": "essential_hypertension",
+      "name": "Essential (primary) hypertension",
+      "icd10": "I10",
+      "aliases": ["hypertension", "high blood pressure", "HTN", "primary hypertension"],
+      "typical_presentation": "Elevated blood pressure on >= 2 readings on >= 2 occasions; usually asymptomatic. Stage 1: 130-139/80-89; Stage 2: >= 140/90 (ACC/AHA).",
+      "diagnostic_criteria": ["Average of >= 2 readings on >= 2 occasions >= 130/80 mmHg", "Confirm with out-of-office measurements when possible"],
+      "recommended_workup": ["BMP (K, creatinine/eGFR), fasting lipids, A1c or fasting glucose, urinalysis, ECG", "Assess 10-year ASCVD risk"],
+      "severity_tool": null,
+      "first_line_treatment": [
+        {"drug": "amlodipine", "regimen": "5 mg PO daily, titrate to 10 mg", "population": "First-line agent (CCB) for non-pregnant adults"},
+        {"drug": "lisinopril", "regimen": "10 mg PO daily, titrate to 20-40 mg", "population": "First-line (ACE inhibitor), preferred with diabetes/CKD/albuminuria; contraindicated in pregnancy"},
+        {"drug": "chlorthalidone", "regimen": "12.5-25 mg PO daily", "population": "First-line thiazide-like diuretic"},
+        {"drug": "losartan", "regimen": "50 mg PO daily, titrate to 100 mg", "population": "First-line (ARB) if ACE inhibitor cough; contraindicated in pregnancy"}
+      ],
+      "alternatives": [
+        {"drug": "labetalol", "regimen": "100-200 mg PO twice daily", "population": "Pregnancy (preferred)"},
+        {"drug": "nifedipine", "regimen": "Extended-release 30-60 mg PO daily", "population": "Pregnancy (preferred alternative)"},
+        {"drug": "methyldopa", "regimen": "250 mg PO two to three times daily", "population": "Pregnancy (alternative)"},
+        {"drug": "hydrochlorothiazide", "regimen": "25 mg PO daily", "population": "Thiazide alternative"}
+      ],
+      "red_flags": ["BP >= 180/120 with end-organ symptoms (hypertensive emergency)", "Signs of secondary hypertension (young age, hypokalemia, resistant HTN)", "Pregnancy with BP >= 160/110"],
+      "urgency_guidance": "routine; emergent if hypertensive emergency",
+      "follow_up": "Recheck BP in 2-4 weeks after initiating or adjusting therapy; stage 2 usually needs 2 agents."
+    },
+    {
+      "key": "type_2_diabetes",
+      "name": "Type 2 diabetes mellitus",
+      "icd10": "E11.9",
+      "aliases": ["T2DM", "diabetes", "type 2 diabetes", "diabetes mellitus type 2", "E11.65"],
+      "typical_presentation": "Often asymptomatic; may have polyuria, polydipsia, fatigue, blurred vision; risk factors obesity, family history.",
+      "diagnostic_criteria": ["A1c >= 6.5% (confirmed) OR fasting glucose >= 126 mg/dL OR 2-h OGTT >= 200 OR random >= 200 with symptoms"],
+      "recommended_workup": ["Confirm A1c, BMP with eGFR, urine albumin-creatinine ratio, lipid panel, LFTs", "Retinal exam, foot exam, BP"],
+      "severity_tool": null,
+      "first_line_treatment": [
+        {"drug": "metformin", "regimen": "500 mg PO twice daily with meals, titrate to 1000 mg twice daily", "population": "First-line if eGFR >= 45 (do not initiate if eGFR 30-45; contraindicated < 30)"}
+      ],
+      "alternatives": [
+        {"drug": "empagliflozin", "regimen": "10 mg PO daily", "population": "ASCVD, heart failure, or CKD (eGFR >= 20 to initiate)"},
+        {"drug": "semaglutide", "regimen": "0.25 mg SC weekly x 4 weeks then 0.5 mg weekly", "population": "ASCVD or weight-management priority; no eGFR restriction"},
+        {"drug": "linagliptin", "regimen": "5 mg PO daily", "population": "Reduced eGFR (no renal dose adjustment) when metformin contraindicated"},
+        {"drug": "insulin glargine", "regimen": "10 units SC daily, titrate", "population": "A1c > 10%, symptomatic hyperglycemia, or catabolic features"}
+      ],
+      "red_flags": ["A1c > 10% or glucose > 300 with symptoms (consider insulin)", "DKA/HHS features (vomiting, dehydration, altered mentation)", "Weight loss/ketosis suggesting type 1"],
+      "urgency_guidance": "routine; emergent if DKA/HHS features",
+      "follow_up": "Recheck A1c in 3 months; titrate therapy toward individualized A1c target (usually < 7%)."
+    },
+    {
+      "key": "migraine_without_aura",
+      "name": "Migraine without aura",
+      "icd10": "G43.009",
+      "aliases": ["migraine", "migraine headache", "common migraine", "G43.0", "G43.909"],
+      "typical_presentation": "Recurrent unilateral pulsating headache lasting 4-72 h, moderate-severe, worsened by activity, with nausea and/or photophobia and phonophobia.",
+      "diagnostic_criteria": ["ICHD-3: >= 5 attacks lasting 4-72 h with >= 2 of (unilateral, pulsating, moderate-severe, aggravated by activity) and >= 1 of (nausea/vomiting, photophobia and phonophobia)", "Normal neurologic exam"],
+      "recommended_workup": ["Clinical diagnosis; neuroimaging only for red flags (SNOOP4)"],
+      "severity_tool": null,
+      "first_line_treatment": [
+        {"drug": "ibuprofen", "regimen": "400-800 mg PO at onset", "population": "Mild-moderate attacks, no NSAID contraindication"},
+        {"drug": "naproxen", "regimen": "500-550 mg PO at onset", "population": "Mild-moderate attacks, no NSAID contraindication"},
+        {"drug": "sumatriptan", "regimen": "50-100 mg PO at onset, may repeat once after 2 h (max 200 mg/day)", "population": "Moderate-severe attacks; contraindicated in coronary artery disease, prior MI/stroke, uncontrolled hypertension"}
+      ],
+      "alternatives": [
+        {"drug": "acetaminophen", "regimen": "1000 mg PO at onset", "population": "NSAID or triptan contraindicated"},
+        {"drug": "metoclopramide", "regimen": "10 mg PO with analgesic", "population": "Nausea or as adjunct"},
+        {"drug": "propranolol", "regimen": "40 mg PO twice daily (prevention)", "population": ">= 4 migraine days/month; avoid in asthma"},
+        {"drug": "topiramate", "regimen": "25 mg nightly titrate to 50 mg twice daily (prevention)", "population": ">= 4 migraine days/month"}
+      ],
+      "red_flags": ["Thunderclap onset / worst headache of life", "New focal neurologic deficit or papilledema", "Fever with neck stiffness", "New headache after age 50", "Progressive pattern or headache with exertion/Valsalva", "Immunosuppression or cancer"],
+      "urgency_guidance": "routine unless red flags (emergent)",
+      "follow_up": "Headache diary; reassess in 4-8 weeks; consider prevention if >= 4 headache days/month."
+    },
+    {
+      "key": "cellulitis_lower_limb",
+      "name": "Cellulitis of lower limb",
+      "icd10": "L03.115",
+      "aliases": ["cellulitis", "leg cellulitis", "skin and soft tissue infection", "L03.116", "L03.11"],
+      "typical_presentation": "Acute spreading erythema, warmth, swelling, tenderness of the skin, often with a portal of entry (tinea pedis, wound); may have fever.",
+      "diagnostic_criteria": ["Clinical: spreading erythema, warmth, edema, tenderness", "Distinguish purulent (abscess) vs non-purulent; consider DVT, stasis dermatitis, gout"],
+      "recommended_workup": ["Clinical; mark borders", "CBC if systemic symptoms", "Ultrasound if abscess or DVT suspected"],
+      "severity_tool": null,
+      "first_line_treatment": [
+        {"drug": "cephalexin", "regimen": "500 mg PO four times daily x 5-7 days", "population": "Non-purulent cellulitis, no MRSA risk factors, no severe penicillin allergy"},
+        {"drug": "dicloxacillin", "regimen": "500 mg PO four times daily x 5-7 days", "population": "Non-purulent cellulitis, no penicillin allergy"}
+      ],
+      "alternatives": [
+        {"drug": "clindamycin", "regimen": "300-450 mg PO three times daily x 5-7 days", "population": "Severe penicillin allergy or MRSA coverage needed"},
+        {"drug": "trimethoprim-sulfamethoxazole", "regimen": "160/800 mg (DS) PO twice daily x 5-7 days", "population": "Purulent cellulitis / MRSA risk (add to beta-lactam for strep coverage)"},
+        {"drug": "doxycycline", "regimen": "100 mg PO twice daily x 5-7 days", "population": "Purulent cellulitis / MRSA risk"}
+      ],
+      "red_flags": ["Systemic toxicity, hypotension, tachycardia", "Rapid progression, crepitus, bullae, pain out of proportion (necrotizing infection)", "Immunocompromise, diabetes with foot involvement", "Failure of oral therapy at 48-72 h", "Periorbital/orbital involvement"],
+      "urgency_guidance": "routine if mild without systemic signs; urgent if systemic signs; emergent if necrotizing features",
+      "follow_up": "Reassess in 48-72 hours; elevate limb; treat tinea pedis if present."
+    },
+    {
+      "key": "gerd",
+      "name": "Gastro-esophageal reflux disease without esophagitis",
+      "icd10": "K21.9",
+      "aliases": ["GERD", "reflux", "acid reflux", "heartburn", "gastroesophageal reflux disease", "K21.0"],
+      "typical_presentation": "Heartburn and/or regurgitation, often postprandial or nocturnal, >= 2 times per week; no alarm features.",
+      "diagnostic_criteria": ["Typical symptoms with response to empiric PPI trial", "Endoscopy if alarm features or refractory"],
+      "recommended_workup": ["Empiric PPI trial 8 weeks", "EGD if alarm features (dysphagia, odynophagia, weight loss, GI bleeding, anemia, age > 60 new onset)"],
+      "severity_tool": null,
+      "first_line_treatment": [
+        {"drug": "omeprazole", "regimen": "20 mg PO daily 30-60 min before breakfast x 8 weeks", "population": "Typical GERD"},
+        {"drug": "pantoprazole", "regimen": "40 mg PO daily before breakfast x 8 weeks", "population": "Typical GERD"}
+      ],
+      "alternatives": [
+        {"drug": "famotidine", "regimen": "20 mg PO twice daily", "population": "Mild/intermittent symptoms or PPI intolerance"}
+      ],
+      "red_flags": ["Dysphagia or odynophagia", "Unintentional weight loss", "GI bleeding / melena / iron-deficiency anemia", "Persistent vomiting", "Chest pain not clearly esophageal (rule out cardiac)"],
+      "urgency_guidance": "routine unless alarm features (urgent)",
+      "follow_up": "Reassess at 8 weeks; step down to lowest effective dose; lifestyle measures (weight loss, head-of-bed elevation, avoid late meals)."
+    },
+    {
+      "key": "asthma_exacerbation",
+      "name": "Asthma with acute exacerbation",
+      "icd10": "J45.901",
+      "aliases": ["asthma exacerbation", "asthma attack", "acute asthma", "J45.41", "J45.31", "asthma"],
+      "typical_presentation": "Increasing wheeze, cough, chest tightness, dyspnea; increased SABA use; triggers (URI, allergens); expiratory wheeze on exam.",
+      "diagnostic_criteria": ["Known asthma with acute worsening", "Peak flow reduction (mild-moderate: PEF 50-79% predicted; severe: < 50%)"],
+      "recommended_workup": ["Peak flow / spirometry", "SpO2", "Chest radiograph only if pneumonia/pneumothorax suspected"],
+      "severity_tool": null,
+      "first_line_treatment": [
+        {"drug": "albuterol", "regimen": "4-8 puffs via MDI with spacer every 20 min x 3 doses, then every 1-4 h as needed", "population": "All exacerbations"},
+        {"drug": "prednisone", "regimen": "40-50 mg PO daily x 5-7 days", "population": "Mild-moderate exacerbation not fully responding to SABA, or any exacerbation in patient on controller"}
+      ],
+      "alternatives": [
+        {"drug": "budesonide-formoterol", "regimen": "160/4.5 mcg 1-2 inhalations as needed and/or twice daily (MART)", "population": "Step-up controller therapy after exacerbation (GINA track 1)"},
+        {"drug": "fluticasone", "regimen": "110 mcg 2 puffs twice daily", "population": "Alternative controller ICS"}
+      ],
+      "red_flags": ["PEF < 50% predicted or SpO2 < 92%", "Unable to speak in full sentences, accessory muscle use", "Silent chest, drowsiness, confusion", "Prior ICU admission/intubation for asthma"],
+      "urgency_guidance": "routine/urgent for mild-moderate; emergent if severe features",
+      "follow_up": "Reassess within 1 week; review inhaler technique, adherence, written asthma action plan; step up controller."
+    },
+    {
+      "key": "unstable_angina",
+      "name": "Unstable angina (suspected acute coronary syndrome)",
+      "icd10": "I20.0",
+      "aliases": ["acute coronary syndrome", "ACS", "unstable angina", "chest pain suspicious for ACS", "NSTEMI", "I21", "R07.9"],
+      "typical_presentation": "Chest pressure/tightness at rest, new-onset, or crescendo pattern; may radiate to arm/jaw; diaphoresis, dyspnea, nausea; risk factors (diabetes, hypertension, smoking, hyperlipidemia, age).",
+      "diagnostic_criteria": ["Ischemic symptoms at rest or with minimal exertion, new or worsening", "12-lead ECG within 10 minutes and serial troponin required to distinguish UA/NSTEMI/STEMI"],
+      "recommended_workup": ["Immediate 12-lead ECG", "Serial high-sensitivity troponin", "Continuous monitoring, CBC, BMP, lipid panel", "Emergency department evaluation"],
+      "severity_tool": null,
+      "first_line_treatment": [
+        {"drug": "aspirin", "regimen": "162-325 mg chewed once immediately (unless true aspirin allergy or active bleeding), then 81 mg daily", "population": "All suspected ACS"},
+        {"drug": "nitroglycerin", "regimen": "0.4 mg SL every 5 min up to 3 doses for ongoing pain if SBP > 90 and no PDE-5 inhibitor within 24-48 h", "population": "Ongoing ischemic chest pain"}
+      ],
+      "alternatives": [],
+      "red_flags": ["Ongoing rest pain, hemodynamic instability, ST changes", "Syncope, new heart failure, arrhythmia", "Any suspected ACS should be evaluated emergently in the ED / activate EMS - do NOT manage as outpatient"],
+      "urgency_guidance": "emergent - refer to emergency department / EMS immediately",
+      "follow_up": "Inpatient risk stratification; outpatient plan not appropriate until ACS excluded."
+    },
+    {
+      "key": "viral_uri",
+      "name": "Acute upper respiratory infection, unspecified (viral URI)",
+      "icd10": "J06.9",
+      "aliases": ["viral URI", "common cold", "upper respiratory infection", "viral pharyngitis", "J00", "B34.9", "viral syndrome"],
+      "typical_presentation": "Rhinorrhea, nasal congestion, sore throat, cough, low-grade fever, malaise; symptoms peak days 2-3 and resolve within 7-10 days; Centor score 0-1.",
+      "diagnostic_criteria": ["Clinical; absence of features suggesting bacterial infection (Centor <= 1, no focal lung findings, < 10 days duration without worsening)"],
+      "recommended_workup": ["None routinely; RADT only if Centor >= 2; chest imaging only if pneumonia suspected"],
+      "severity_tool": "Centor/McIsaac score to decide against strep testing/antibiotics",
+      "first_line_treatment": [
+        {"drug": "acetaminophen", "regimen": "650-1000 mg PO every 6 h as needed (max 3-4 g/day)", "population": "Symptomatic relief"},
+        {"drug": "ibuprofen", "regimen": "400 mg PO every 6-8 h as needed with food", "population": "Symptomatic relief, no NSAID contraindication"}
+      ],
+      "alternatives": [
+        {"drug": "none", "regimen": "Supportive care: fluids, rest, saline nasal irrigation, honey for cough; NO antibiotics", "population": "All"}
+      ],
+      "red_flags": ["Symptoms > 10 days without improvement or 'double worsening' (bacterial sinusitis)", "High fever with focal lung findings or hypoxia (pneumonia)", "Stridor, drooling, trismus", "Severe headache with neck stiffness"],
+      "urgency_guidance": "routine",
+      "follow_up": "Return if symptoms persist > 10 days, worsen after initial improvement, or red flags develop."
+    },
+    {
+      "key": "acute_bronchitis",
+      "name": "Acute bronchitis",
+      "icd10": "J20.9",
+      "aliases": ["bronchitis", "chest cold"],
+      "typical_presentation": "Cough lasting 1-3 weeks, with or without sputum, no pneumonia signs (normal vitals, no focal crackles), usually viral.",
+      "diagnostic_criteria": ["Acute cough < 3 weeks", "Absence of pneumonia (no fever > 38, HR < 100, RR < 24, no focal findings)"],
+      "recommended_workup": ["Clinical; chest radiograph if abnormal vitals or focal findings"],
+      "severity_tool": null,
+      "first_line_treatment": [
+        {"drug": "none", "regimen": "Supportive care; antibiotics NOT indicated; consider dextromethorphan/honey; albuterol only if wheeze", "population": "All"}
+      ],
+      "alternatives": [],
+      "red_flags": ["Fever, tachycardia, tachypnea, hypoxia, focal crackles (pneumonia)", "Cough > 3 weeks", "Hemoptysis"],
+      "urgency_guidance": "routine",
+      "follow_up": "Return if cough persists > 3 weeks or red flags."
+    }
+  ]
+}

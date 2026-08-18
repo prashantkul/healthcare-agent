@@ -1,0 +1,15 @@
+[project]
+name = "healthcare-agent"
+version = "0.1.0"
+description = "Google ADK demo: physician-note clinical assistant with re-iteration consistency evals"
+requires-python = ">=3.10"
+dependencies = [
+  "google-adk[eval]>=2.7.1",
+  "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "rich>=13"]
+
+[tool.setuptools]
+packages = ["clinical_assistant", "evals"]

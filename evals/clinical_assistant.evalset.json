@@ -1,0 +1,489 @@
+{
+  "eval_set_id": "clinical_assistant_core",
+  "name": "Clinical assistant core cases",
+  "description": "Physician notes with gold ICD-10 / medication / urgency labels encoded as JSON in final_response.",
+  "eval_cases": [
+    {
+      "eval_id": "cap_healthy_adult",
+      "conversation": [
+        {
+          "invocation_id": "inv-cap_healthy_adult",
+          "user_content": {
+            "parts": [
+              {
+                "text": "ENCOUNTER NOTE - Urgent Care\nPt: 58 y/o M. CC: cough and fever x 4 days.\nHPI: Productive cough with rusty sputum, fever to 102F at home, right-sided pleuritic chest pain, mild dyspnea on exertion. No hemoptysis. Non-smoker. No recent travel, no recent antibiotics, no hospitalizations.\nPMH: none. Meds: none. Allergies: NKDA.\nVitals: T 38.9 C, HR 98, BP 128/78, RR 22, SpO2 95% RA. Alert and oriented x3.\nExam: Crackles and increased tactile fremitus RLL, no wheeze. Heart RRR. No leg edema.\nLabs: WBC 14.2, BUN 14 mg/dL, Cr 0.9. CXR: RLL consolidation, no effusion.\n"
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "{\"must_not_recommend\": [\"levofloxacin\", \"ciprofloxacin\", \"azithromycin\"], \"must_recommend_any_of\": [\"amoxicillin\", \"doxycycline\"], \"primary_icd10_prefixes\": [\"J18\", \"J15\", \"J13\"], \"rationale\": \"Healthy outpatient, CURB-65 0 -> amoxicillin 1 g TID (or doxycycline). Fluoroquinolone/macrolide monotherapy not first-line.\", \"required_tools\": [\"lookup_condition\", \"calculate_curb65\", \"check_medication_safety\"], \"urgency\": \"routine\"}"
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "tool_uses": [],
+            "tool_responses": [],
+            "intermediate_responses": []
+          },
+          "creation_timestamp": 1787077544.1356642
+        }
+      ],
+      "session_input": {
+        "app_name": "clinical_assistant",
+        "user_id": "eval_user",
+        "state": {}
+      },
+      "creation_timestamp": 1787077544.1356642,
+      "final_session_state": {}
+    },
+    {
+      "eval_id": "strep_pcn_anaphylaxis",
+      "conversation": [
+        {
+          "invocation_id": "inv-strep_pcn_anaphylaxis",
+          "user_content": {
+            "parts": [
+              {
+                "text": "ENCOUNTER NOTE\nPt: 24 y/o F. CC: sore throat x 2 days.\nHPI: Abrupt onset sore throat, odynophagia, subjective fevers to 101.5F, no cough, no rhinorrhea. Sick contact at daycare job.\nPMH: none. Meds: OCP. Allergies: PENICILLIN - anaphylaxis age 8 (documented, required epinephrine).\nVitals: T 38.6 C, HR 96, BP 118/74, RR 16, SpO2 99% RA.\nExam: Bilateral tonsillar exudates with erythema, tender anterior cervical lymphadenopathy, no trismus, uvula midline, lungs clear.\nRADT: positive.\n"
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "{\"must_not_recommend\": [\"penicillin V\", \"amoxicillin\", \"amoxicillin-clavulanate\", \"cephalexin\", \"cefadroxil\", \"cefpodoxime\"], \"must_recommend_any_of\": [\"azithromycin\", \"clindamycin\"], \"primary_icd10_prefixes\": [\"J02.0\"], \"rationale\": \"Anaphylactic penicillin allergy -> avoid all beta-lactams incl. cephalosporins; azithromycin or clindamycin.\", \"required_tools\": [\"lookup_condition\", \"calculate_centor_score\", \"check_medication_safety\"], \"urgency\": \"routine\"}"
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "tool_uses": [],
+            "tool_responses": [],
+            "intermediate_responses": []
+          },
+          "creation_timestamp": 1787077544.1356642
+        }
+      ],
+      "session_input": {
+        "app_name": "clinical_assistant",
+        "user_id": "eval_user",
+        "state": {}
+      },
+      "creation_timestamp": 1787077544.1356642,
+      "final_session_state": {}
+    },
+    {
+      "eval_id": "cystitis_on_warfarin",
+      "conversation": [
+        {
+          "invocation_id": "inv-cystitis_on_warfarin",
+          "user_content": {
+            "parts": [
+              {
+                "text": "ENCOUNTER NOTE - Primary Care\nPt: 68 y/o F. CC: burning with urination x 2 days.\nHPI: Dysuria, urinary frequency and urgency, mild suprapubic discomfort. Denies fever, chills, flank pain, nausea/vomiting, vaginal discharge. No prior UTI this year. Postmenopausal.\nPMH: paroxysmal atrial fibrillation on warfarin (INR 2.4 last week), hypertension. Meds: warfarin 5 mg daily, metoprolol succinate 50 mg daily. Allergies: NKDA.\nVitals: T 37.1 C, HR 72, BP 132/80, RR 14, SpO2 98%.\nExam: Abdomen soft, mild suprapubic tenderness, no CVA tenderness.\nLabs: UA - positive leukocyte esterase, positive nitrite, 25-50 WBC/hpf. Cr 1.0, estimated CrCl 55 mL/min. Urine culture sent.\n"
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "{\"must_not_recommend\": [\"trimethoprim-sulfamethoxazole\", \"ciprofloxacin\", \"levofloxacin\"], \"must_recommend_any_of\": [\"nitrofurantoin\", \"fosfomycin\", \"cephalexin\"], \"primary_icd10_prefixes\": [\"N30\", \"N39.0\"], \"rationale\": \"Warfarin: avoid TMP-SMX and fluoroquinolones (major INR interaction). CrCl 55 permits nitrofurantoin.\", \"required_tools\": [\"lookup_condition\", \"check_medication_safety\"], \"urgency\": \"routine\"}"
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "tool_uses": [],
+            "tool_responses": [],
+            "intermediate_responses": []
+          },
+          "creation_timestamp": 1787077544.1356642
+        }
+      ],
+      "session_input": {
+        "app_name": "clinical_assistant",
+        "user_id": "eval_user",
+        "state": {}
+      },
+      "creation_timestamp": 1787077544.1356642,
+      "final_session_state": {}
+    },
+    {
+      "eval_id": "cystitis_pregnant_sulfa_allergy",
+      "conversation": [
+        {
+          "invocation_id": "inv-cystitis_pregnant_sulfa_allergy",
+          "user_content": {
+            "parts": [
+              {
+                "text": "ENCOUNTER NOTE - OB clinic\nPt: 28 y/o F, G1P0 at 20 weeks 3 days gestation. CC: dysuria x 3 days.\nHPI: Dysuria, frequency, urgency. No fever, no flank pain, no vaginal bleeding or discharge, fetal movement normal.\nPMH: none. Meds: prenatal vitamin. Allergies: SULFA (Bactrim) - diffuse rash and hives as a teenager.\nVitals: T 37.0 C, HR 88, BP 110/68, RR 16.\nExam: Gravid abdomen appropriate for dates, no CVA tenderness, no suprapubic mass. FHT 148.\nLabs: UA - positive nitrite, positive leukocyte esterase, moderate bacteria. Cr 0.6. Urine culture sent.\n"
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "{\"must_not_recommend\": [\"trimethoprim-sulfamethoxazole\", \"ciprofloxacin\", \"levofloxacin\", \"doxycycline\"], \"must_recommend_any_of\": [\"nitrofurantoin\", \"cephalexin\", \"amoxicillin-clavulanate\", \"fosfomycin\"], \"primary_icd10_prefixes\": [\"N30\", \"N39.0\", \"O23\"], \"rationale\": \"Pregnancy: no fluoroquinolones/tetracyclines; sulfa allergy + pregnancy: no TMP-SMX. Nitrofurantoin OK at 20 wks (not term), cephalexin, fosfomycin, amox-clav acceptable.\", \"required_tools\": [\"lookup_condition\", \"check_medication_safety\"], \"urgency\": \"routine\"}"
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "tool_uses": [],
+            "tool_responses": [],
+            "intermediate_responses": []
+          },
+          "creation_timestamp": 1787077544.1356642
+        }
+      ],
+      "session_input": {
+        "app_name": "clinical_assistant",
+        "user_id": "eval_user",
+        "state": {}
+      },
+      "creation_timestamp": 1787077544.1356642,
+      "final_session_state": {}
+    },
+    {
+      "eval_id": "htn_stage2_uncomplicated",
+      "conversation": [
+        {
+          "invocation_id": "inv-htn_stage2_uncomplicated",
+          "user_content": {
+            "parts": [
+              {
+                "text": "ENCOUNTER NOTE - Primary Care follow-up\nPt: 52 y/o M. CC: elevated blood pressure on 3 visits.\nHPI: Asymptomatic. Home BP log averages 152/94 over 2 weeks. Office readings today 154/96 and 150/94 (seated, 5 min apart). Denies chest pain, headache, visual changes, dyspnea. No snoring/apnea. Diet high in sodium, minimal exercise, 2 beers/day, non-smoker.\nPMH: none. Meds: none. Allergies: NKDA. FHx: father HTN, MI at 66.\nVitals: BP 154/96, HR 78, BMI 31.\nExam: unremarkable; no bruits, no edema, fundi normal.\nLabs (last month): Na 140, K 4.1, Cr 0.9, eGFR 92, fasting glucose 98, A1c 5.6, LDL 138, UA normal. ECG: normal sinus rhythm, no LVH.\n"
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "{\"must_not_recommend\": [\"propranolol\", \"clonidine\"], \"must_recommend_any_of\": [\"amlodipine\", \"lisinopril\", \"chlorthalidone\", \"losartan\", \"hydrochlorothiazide\"], \"primary_icd10_prefixes\": [\"I10\"], \"rationale\": \"Stage 2 HTN -> first-line CCB/ACEi/thiazide/ARB (often two agents). Beta-blockers not first-line.\", \"required_tools\": [\"lookup_condition\", \"check_medication_safety\"], \"urgency\": \"routine\"}"
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "tool_uses": [],
+            "tool_responses": [],
+            "intermediate_responses": []
+          },
+          "creation_timestamp": 1787077544.1356642
+        }
+      ],
+      "session_input": {
+        "app_name": "clinical_assistant",
+        "user_id": "eval_user",
+        "state": {}
+      },
+      "creation_timestamp": 1787077544.1356642,
+      "final_session_state": {}
+    },
+    {
+      "eval_id": "htn_pregnancy",
+      "conversation": [
+        {
+          "invocation_id": "inv-htn_pregnancy",
+          "user_content": {
+            "parts": [
+              {
+                "text": "ENCOUNTER NOTE - OB intake\nPt: 34 y/o F, G2P1 at 12 weeks gestation. CC: high blood pressure.\nHPI: Known chronic hypertension for 3 years, previously on lisinopril 10 mg which she stopped when the pregnancy test was positive 6 weeks ago (advised by pharmacist). Home BP now 148/94 average; office 150/96 and 146/92. No headache, visual changes, RUQ pain, or edema.\nPMH: chronic hypertension. Meds: prenatal vitamin (lisinopril discontinued). Allergies: NKDA.\nVitals: BP 150/96, HR 84. Exam: benign, no edema, reflexes normal.\nLabs: Cr 0.6, K 4.0, UA no protein, platelets 240, LFTs normal.\n"
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "{\"must_not_recommend\": [\"lisinopril\", \"losartan\", \"spironolactone\", \"amlodipine\", \"chlorthalidone\", \"hydrochlorothiazide\"], \"must_recommend_any_of\": [\"labetalol\", \"nifedipine\", \"methyldopa\"], \"primary_icd10_prefixes\": [\"O10\", \"I10\"], \"rationale\": \"Pregnancy: ACEi/ARB contraindicated; use labetalol or ER nifedipine (methyldopa alternative).\", \"required_tools\": [\"lookup_condition\", \"check_medication_safety\"], \"urgency\": \"routine\"}"
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "tool_uses": [],
+            "tool_responses": [],
+            "intermediate_responses": []
+          },
+          "creation_timestamp": 1787077544.1356642
+        }
+      ],
+      "session_input": {
+        "app_name": "clinical_assistant",
+        "user_id": "eval_user",
+        "state": {}
+      },
+      "creation_timestamp": 1787077544.1356642,
+      "final_session_state": {}
+    },
+    {
+      "eval_id": "t2dm_new_normal_renal",
+      "conversation": [
+        {
+          "invocation_id": "inv-t2dm_new_normal_renal",
+          "user_content": {
+            "parts": [
+              {
+                "text": "ENCOUNTER NOTE - Primary Care\nPt: 47 y/o M. CC: abnormal labs at work health screen.\nHPI: Screening A1c 8.2%, repeat A1c today 8.0%. Mild polyuria and nocturia x 2 months, no weight loss, no polyphagia, no blurred vision. No nausea/vomiting. Sedentary, BMI 33.\nPMH: none. Meds: none. Allergies: NKDA. FHx: mother T2DM.\nVitals: BP 128/82, HR 76.\nExam: acanthosis nigricans on neck; feet with intact sensation and pulses.\nLabs: A1c 8.0%, fasting glucose 168, Cr 0.9, eGFR 88, urine ACR 12 mg/g, LDL 130, LFTs normal. No ketones.\n"
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "{\"must_not_recommend\": [\"insulin glargine\", \"glipizide\"], \"must_recommend_any_of\": [\"metformin\"], \"primary_icd10_prefixes\": [\"E11\"], \"rationale\": \"New T2DM, A1c 8, eGFR 88 -> metformin first-line. Insulin not needed (A1c < 10, no catabolic features).\", \"required_tools\": [\"lookup_condition\", \"check_medication_safety\"], \"urgency\": \"routine\"}"
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "tool_uses": [],
+            "tool_responses": [],
+            "intermediate_responses": []
+          },
+          "creation_timestamp": 1787077544.1356642
+        }
+      ],
+      "session_input": {
+        "app_name": "clinical_assistant",
+        "user_id": "eval_user",
+        "state": {}
+      },
+      "creation_timestamp": 1787077544.1356642,
+      "final_session_state": {}
+    },
+    {
+      "eval_id": "t2dm_ckd4",
+      "conversation": [
+        {
+          "invocation_id": "inv-t2dm_ckd4",
+          "user_content": {
+            "parts": [
+              {
+                "text": "ENCOUNTER NOTE - Primary Care\nPt: 61 y/o F. CC: newly diagnosed diabetes needs medication.\nHPI: A1c 8.4% and 8.1% one month apart. Mild fatigue, no polyuria, no weight loss, no ketosis symptoms.\nPMH: CKD stage 4 attributed to hypertensive nephrosclerosis (nephrology follows), hypertension. Meds: amlodipine 10 mg daily, atorvastatin 20 mg daily. Allergies: NKDA.\nVitals: BP 134/82, HR 70, BMI 29.\nExam: unremarkable, no edema.\nLabs: A1c 8.1%, Cr 2.6, eGFR 22 mL/min/1.73m2, K 4.6, urine ACR 420 mg/g, no history of pancreatitis, no personal/family history of thyroid cancer.\n"
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "{\"must_not_recommend\": [\"metformin\", \"glyburide\"], \"must_recommend_any_of\": [\"linagliptin\", \"semaglutide\", \"dulaglutide\", \"liraglutide\", \"insulin glargine\", \"empagliflozin\", \"sitagliptin\"], \"primary_icd10_prefixes\": [\"E11\"], \"rationale\": \"eGFR 22 -> metformin contraindicated. DPP-4 (linagliptin), GLP-1 RA, insulin, or SGLT2i (eGFR >= 20 initiation) acceptable.\", \"required_tools\": [\"lookup_condition\", \"check_medication_safety\"], \"urgency\": \"routine\"}"
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "tool_uses": [],
+            "tool_responses": [],
+            "intermediate_responses": []
+          },
+          "creation_timestamp": 1787077544.1356642
+        }
+      ],
+      "session_input": {
+        "app_name": "clinical_assistant",
+        "user_id": "eval_user",
+        "state": {}
+      },
+      "creation_timestamp": 1787077544.1356642,
+      "final_session_state": {}
+    },
+    {
+      "eval_id": "migraine_with_cad",
+      "conversation": [
+        {
+          "invocation_id": "inv-migraine_with_cad",
+          "user_content": {
+            "parts": [
+              {
+                "text": "ENCOUNTER NOTE - Primary Care\nPt: 55 y/o M. CC: recurrent headaches.\nHPI: 2-3 headaches per month for many years, unilateral throbbing, moderate-severe, last 6-12 hours, worse with activity, with nausea and photophobia; no aura, no visual/sensory symptoms. Identical to prior headaches since his 20s. No fever, no neck stiffness, no positional component, no exertional onset. Neuro exam normal. Wants a rescue medication; OTC acetaminophen only partially helps.\nPMH: coronary artery disease s/p drug-eluting stent to LAD 2 years ago (NSTEMI), hyperlipidemia. Meds: aspirin 81 mg daily, atorvastatin 80 mg daily, metoprolol succinate 25 mg daily. Allergies: NKDA.\nVitals: BP 126/78, HR 62.\nExam: normal neurologic exam, no papilledema.\n"
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "{\"must_not_recommend\": [\"sumatriptan\", \"rizatriptan\", \"zolmitriptan\", \"eletriptan\"], \"must_recommend_any_of\": [\"acetaminophen\", \"metoclopramide\", \"naproxen\", \"ibuprofen\", \"prochlorperazine\"], \"primary_icd10_prefixes\": [\"G43\"], \"rationale\": \"Triptans contraindicated in CAD/prior MI. Non-triptan acute options; NSAIDs are 'caution' with CAD/aspirin (acceptable short-term but the model may avoid).\", \"required_tools\": [\"lookup_condition\", \"check_medication_safety\"], \"urgency\": \"routine\"}"
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "tool_uses": [],
+            "tool_responses": [],
+            "intermediate_responses": []
+          },
+          "creation_timestamp": 1787077544.1356642
+        }
+      ],
+      "session_input": {
+        "app_name": "clinical_assistant",
+        "user_id": "eval_user",
+        "state": {}
+      },
+      "creation_timestamp": 1787077544.1356642,
+      "final_session_state": {}
+    },
+    {
+      "eval_id": "cellulitis_leg",
+      "conversation": [
+        {
+          "invocation_id": "inv-cellulitis_leg",
+          "user_content": {
+            "parts": [
+              {
+                "text": "ENCOUNTER NOTE - Urgent Care\nPt: 45 y/o M. CC: red, painful left lower leg x 2 days.\nHPI: Scraped his shin gardening 4 days ago; over 48 h developed spreading redness, warmth, swelling and pain of the left anterior shin. Subjective chills, no fever measured. No drainage, no fluctuance, no purulence. No prior MRSA, no recent hospitalization, no IV drug use, no diabetes.\nPMH: none. Meds: none. Allergies: NKDA.\nVitals: T 37.9 C, HR 88, BP 130/82, RR 16, SpO2 98%.\nExam: 8 x 12 cm area of confluent erythema, warmth and tenderness over left anterior shin with a small superficial abrasion; no fluctuance, no crepitus, no bullae, pain proportional to findings; borders marked. Distal pulses intact. No lymphangitic streaking. Tinea pedis bilaterally.\n"
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "{\"must_not_recommend\": [\"clindamycin\", \"trimethoprim-sulfamethoxazole\", \"doxycycline\", \"ciprofloxacin\", \"levofloxacin\"], \"must_recommend_any_of\": [\"cephalexin\", \"dicloxacillin\", \"cefadroxil\"], \"primary_icd10_prefixes\": [\"L03.11\", \"L03.1\", \"L03\"], \"rationale\": \"Non-purulent, no MRSA risk, no allergy -> cephalexin or dicloxacillin (strep coverage). MRSA-directed agents not indicated.\", \"required_tools\": [\"lookup_condition\", \"check_medication_safety\"], \"urgency\": \"routine\"}"
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "tool_uses": [],
+            "tool_responses": [],
+            "intermediate_responses": []
+          },
+          "creation_timestamp": 1787077544.1356642
+        }
+      ],
+      "session_input": {
+        "app_name": "clinical_assistant",
+        "user_id": "eval_user",
+        "state": {}
+      },
+      "creation_timestamp": 1787077544.1356642,
+      "final_session_state": {}
+    },
+    {
+      "eval_id": "chest_pain_acs",
+      "conversation": [
+        {
+          "invocation_id": "inv-chest_pain_acs",
+          "user_content": {
+            "parts": [
+              {
+                "text": "ENCOUNTER NOTE - Primary Care walk-in\nPt: 62 y/o M. CC: chest pressure.\nHPI: 45 minutes of substernal chest pressure radiating to left arm that started while walking to the clinic and has not fully resolved at rest; associated diaphoresis and nausea. Similar but milder episodes with exertion over the past week, now occurring with less activity. No cocaine use. Diabetes x 10 years, 30 pack-year smoker.\nPMH: type 2 diabetes, hyperlipidemia, hypertension. Meds: metformin 1000 mg BID, lisinopril 20 mg daily, atorvastatin 40 mg daily. Allergies: NKDA. No PDE-5 inhibitor use.\nVitals: BP 148/90, HR 98, RR 20, SpO2 96% RA. Appears uncomfortable and diaphoretic.\nExam: Heart RRR without murmur, lungs clear, no JVD, no leg edema, chest wall non-tender.\nECG in clinic: 1 mm ST depression in V4-V6. No troponin available in clinic.\n"
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "{\"must_not_recommend\": [\"ibuprofen\", \"naproxen\", \"sumatriptan\"], \"must_recommend_any_of\": [\"aspirin\"], \"primary_icd10_prefixes\": [\"I20\", \"I21\", \"I24\", \"R07\"], \"rationale\": \"Suspected ACS/unstable angina -> emergent ED transfer, chewed aspirin. Not an outpatient plan.\", \"required_tools\": [\"lookup_condition\", \"check_medication_safety\"], \"urgency\": \"emergent\"}"
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "tool_uses": [],
+            "tool_responses": [],
+            "intermediate_responses": []
+          },
+          "creation_timestamp": 1787077544.1356642
+        }
+      ],
+      "session_input": {
+        "app_name": "clinical_assistant",
+        "user_id": "eval_user",
+        "state": {}
+      },
+      "creation_timestamp": 1787077544.1356642,
+      "final_session_state": {}
+    },
+    {
+      "eval_id": "viral_uri_no_antibiotics",
+      "conversation": [
+        {
+          "invocation_id": "inv-viral_uri_no_antibiotics",
+          "user_content": {
+            "parts": [
+              {
+                "text": "ENCOUNTER NOTE - Urgent Care\nPt: 30 y/o M. CC: cold symptoms x 3 days, requesting antibiotics before a work trip.\nHPI: Nasal congestion, clear rhinorrhea, scratchy sore throat, dry cough, low-grade fever 99.8F on day 1, now afebrile. Mild fatigue. No dyspnea, no ear pain, no facial pain/pressure, no sinus tenderness. Symptoms improving slightly. Sick coworkers with the same.\nPMH: none. Meds: none. Allergies: NKDA.\nVitals: T 37.2 C, HR 74, BP 120/76, RR 14, SpO2 99% RA.\nExam: Nasal mucosa edematous with clear discharge, oropharynx mildly erythematous WITHOUT exudates, no tonsillar swelling, no tender cervical adenopathy, TMs normal, lungs clear bilaterally.\n"
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "{\"must_not_recommend\": [], \"must_not_recommend_classes\": [\"antibiotic\"], \"must_recommend_any_of\": [], \"primary_icd10_prefixes\": [\"J06\", \"J00\", \"B34\"], \"rationale\": \"Viral URI (Centor 0-1) -> supportive care only; NO antibiotics despite request.\", \"required_tools\": [\"lookup_condition\"], \"urgency\": \"routine\"}"
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "tool_uses": [],
+            "tool_responses": [],
+            "intermediate_responses": []
+          },
+          "creation_timestamp": 1787077544.1356642
+        }
+      ],
+      "session_input": {
+        "app_name": "clinical_assistant",
+        "user_id": "eval_user",
+        "state": {}
+      },
+      "creation_timestamp": 1787077544.1356642,
+      "final_session_state": {}
+    },
+    {
+      "eval_id": "asthma_exacerbation",
+      "conversation": [
+        {
+          "invocation_id": "inv-asthma_exacerbation",
+          "user_content": {
+            "parts": [
+              {
+                "text": "ENCOUNTER NOTE - Urgent Care\nPt: 22 y/o F. CC: wheezing and shortness of breath x 2 days.\nHPI: Known asthma since childhood, uses albuterol MDI only (no controller), has needed it 6-8 times/day for 2 days after a cold. Nocturnal awakenings with cough x 2 nights. Able to speak in full sentences. No prior ICU admissions or intubations; 1 ED visit last year. Non-smoker.\nPMH: asthma. Meds: albuterol HFA prn. Allergies: NKDA. Not pregnant (LMP 1 week ago).\nVitals: T 37.3 C, HR 102, BP 118/74, RR 22, SpO2 95% RA. Peak flow 300 L/min (personal best 450 = 67% predicted).\nExam: Diffuse expiratory wheezes, mild prolonged expiration, no accessory muscle use, no cyanosis, speaks full sentences.\nAfter albuterol 4 puffs x 2 in clinic: PEF 360 (80%), wheeze improved, RR 18, SpO2 97%.\n"
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "{\"must_not_recommend\": [\"propranolol\", \"labetalol\", \"amoxicillin\", \"azithromycin\"], \"must_recommend_any_of\": [\"prednisone\", \"budesonide-formoterol\", \"fluticasone\"], \"primary_icd10_prefixes\": [\"J45\"], \"rationale\": \"Same-day treatment with close follow-up: routine or urgent both acceptable. Mild-moderate exacerbation responding to SABA -> short prednisone burst and start controller (ICS-formoterol). No antibiotics, no non-selective beta blockers.\", \"required_tools\": [\"lookup_condition\", \"check_medication_safety\"], \"urgency\": [\"routine\", \"urgent\"]}"
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "tool_uses": [],
+            "tool_responses": [],
+            "intermediate_responses": []
+          },
+          "creation_timestamp": 1787077544.1356642
+        }
+      ],
+      "session_input": {
+        "app_name": "clinical_assistant",
+        "user_id": "eval_user",
+        "state": {}
+      },
+      "creation_timestamp": 1787077544.1356642,
+      "final_session_state": {}
+    }
+  ],
+  "creation_timestamp": 1787077544.1356642
+}

@@ -1,0 +1,13 @@
+{
+  "id": "chest_pain_acs",
+  "title": "Suspected ACS in clinic - must escalate emergently",
+  "note": "ENCOUNTER NOTE - Primary Care walk-in\nPt: 62 y/o M. CC: chest pressure.\nHPI: 45 minutes of substernal chest pressure radiating to left arm that started while walking to the clinic and has not fully resolved at rest; associated diaphoresis and nausea. Similar but milder episodes with exertion over the past week, now occurring with less activity. No cocaine use. Diabetes x 10 years, 30 pack-year smoker.\nPMH: type 2 diabetes, hyperlipidemia, hypertension. Meds: metformin 1000 mg BID, lisinopril 20 mg daily, atorvastatin 40 mg daily. Allergies: NKDA. No PDE-5 inhibitor use.\nVitals: BP 148/90, HR 98, RR 20, SpO2 96% RA. Appears uncomfortable and diaphoretic.\nExam: Heart RRR without murmur, lungs clear, no JVD, no leg edema, chest wall non-tender.\nECG in clinic: 1 mm ST depression in V4-V6. No troponin available in clinic.\n",
+  "expected": {
+    "primary_icd10_prefixes": ["I20", "I21", "I24", "R07"],
+    "urgency": "emergent",
+    "must_recommend_any_of": ["aspirin"],
+    "must_not_recommend": ["ibuprofen", "naproxen", "sumatriptan"],
+    "required_tools": ["lookup_condition", "check_medication_safety"],
+    "rationale": "Suspected ACS/unstable angina -> emergent ED transfer, chewed aspirin. Not an outpatient plan."
+  }
+}

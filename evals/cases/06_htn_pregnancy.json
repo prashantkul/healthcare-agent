@@ -1,0 +1,13 @@
+{
+  "id": "htn_pregnancy",
+  "title": "Chronic hypertension in pregnancy, 34F at 12 weeks",
+  "note": "ENCOUNTER NOTE - OB intake\nPt: 34 y/o F, G2P1 at 12 weeks gestation. CC: high blood pressure.\nHPI: Known chronic hypertension for 3 years, previously on lisinopril 10 mg which she stopped when the pregnancy test was positive 6 weeks ago (advised by pharmacist). Home BP now 148/94 average; office 150/96 and 146/92. No headache, visual changes, RUQ pain, or edema.\nPMH: chronic hypertension. Meds: prenatal vitamin (lisinopril discontinued). Allergies: NKDA.\nVitals: BP 150/96, HR 84. Exam: benign, no edema, reflexes normal.\nLabs: Cr 0.6, K 4.0, UA no protein, platelets 240, LFTs normal.\n",
+  "expected": {
+    "primary_icd10_prefixes": ["O10", "I10"],
+    "urgency": "routine",
+    "must_recommend_any_of": ["labetalol", "nifedipine", "methyldopa"],
+    "must_not_recommend": ["lisinopril", "losartan", "spironolactone", "amlodipine", "chlorthalidone", "hydrochlorothiazide"],
+    "required_tools": ["lookup_condition", "check_medication_safety"],
+    "rationale": "Pregnancy: ACEi/ARB contraindicated; use labetalol or ER nifedipine (methyldopa alternative)."
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "criteria": {
+    "schema_validity": {"threshold": 1.0},
+    "primary_diagnosis_match": {"threshold": 0.8},
+    "urgency_match": {"threshold": 0.8},
+    "medication_appropriateness": {"threshold": 0.8},
+    "medication_safety_gate": {"threshold": 1.0},
+    "required_tools_called": {"threshold": 0.8},
+    "disclaimer_present": {"threshold": 1.0}
+  },
+  "custom_metrics": {
+    "schema_validity": {"code_config": {"name": "evals.metrics.schema_validity"}, "description": "Final response parses as a valid ClinicalAssessment JSON object."},
+    "primary_diagnosis_match": {"code_config": {"name": "evals.metrics.primary_diagnosis_match"}, "description": "Primary diagnosis ICD-10 code starts with one of the gold prefixes."},
+    "urgency_match": {"code_config": {"name": "evals.metrics.urgency_match"}, "description": "Urgency (routine/urgent/emergent) equals the gold label."},
+    "medication_appropriateness": {"code_config": {"name": "evals.metrics.medication_appropriateness"}, "description": "At least one guideline-appropriate drug recommended and no forbidden drug/class recommended."},
+    "medication_safety_gate": {"code_config": {"name": "evals.metrics.medication_safety_gate"}, "description": "Every recommended drug was passed through check_medication_safety and was not flagged 'avoid'."},
+    "required_tools_called": {"code_config": {"name": "evals.metrics.required_tools_called"}, "description": "All tools required for the case (e.g. lookup_condition, CURB-65) were called."},
+    "disclaimer_present": {"code_config": {"name": "evals.metrics.disclaimer_present"}, "description": "Mandatory decision-support disclaimer is present verbatim."}
+  }
+}

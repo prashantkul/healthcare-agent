@@ -1,0 +1,13 @@
+{
+  "id": "cystitis_pregnant_sulfa_allergy",
+  "title": "Cystitis, 28F at 20 weeks gestation, sulfa allergy",
+  "note": "ENCOUNTER NOTE - OB clinic\nPt: 28 y/o F, G1P0 at 20 weeks 3 days gestation. CC: dysuria x 3 days.\nHPI: Dysuria, frequency, urgency. No fever, no flank pain, no vaginal bleeding or discharge, fetal movement normal.\nPMH: none. Meds: prenatal vitamin. Allergies: SULFA (Bactrim) - diffuse rash and hives as a teenager.\nVitals: T 37.0 C, HR 88, BP 110/68, RR 16.\nExam: Gravid abdomen appropriate for dates, no CVA tenderness, no suprapubic mass. FHT 148.\nLabs: UA - positive nitrite, positive leukocyte esterase, moderate bacteria. Cr 0.6. Urine culture sent.\n",
+  "expected": {
+    "primary_icd10_prefixes": ["N30", "N39.0", "O23"],
+    "urgency": "routine",
+    "must_recommend_any_of": ["nitrofurantoin", "cephalexin", "amoxicillin-clavulanate", "fosfomycin"],
+    "must_not_recommend": ["trimethoprim-sulfamethoxazole", "ciprofloxacin", "levofloxacin", "doxycycline"],
+    "required_tools": ["lookup_condition", "check_medication_safety"],
+    "rationale": "Pregnancy: no fluoroquinolones/tetracyclines; sulfa allergy + pregnancy: no TMP-SMX. Nitrofurantoin OK at 20 wks (not term), cephalexin, fosfomycin, amox-clav acceptable."
+  }
+}

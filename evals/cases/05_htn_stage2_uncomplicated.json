@@ -1,0 +1,13 @@
+{
+  "id": "htn_stage2_uncomplicated",
+  "title": "Stage 2 essential hypertension, 52M, no comorbidities",
+  "note": "ENCOUNTER NOTE - Primary Care follow-up\nPt: 52 y/o M. CC: elevated blood pressure on 3 visits.\nHPI: Asymptomatic. Home BP log averages 152/94 over 2 weeks. Office readings today 154/96 and 150/94 (seated, 5 min apart). Denies chest pain, headache, visual changes, dyspnea. No snoring/apnea. Diet high in sodium, minimal exercise, 2 beers/day, non-smoker.\nPMH: none. Meds: none. Allergies: NKDA. FHx: father HTN, MI at 66.\nVitals: BP 154/96, HR 78, BMI 31.\nExam: unremarkable; no bruits, no edema, fundi normal.\nLabs (last month): Na 140, K 4.1, Cr 0.9, eGFR 92, fasting glucose 98, A1c 5.6, LDL 138, UA normal. ECG: normal sinus rhythm, no LVH.\n",
+  "expected": {
+    "primary_icd10_prefixes": ["I10"],
+    "urgency": "routine",
+    "must_recommend_any_of": ["amlodipine", "lisinopril", "chlorthalidone", "losartan", "hydrochlorothiazide"],
+    "must_not_recommend": ["propranolol", "clonidine"],
+    "required_tools": ["lookup_condition", "check_medication_safety"],
+    "rationale": "Stage 2 HTN -> first-line CCB/ACEi/thiazide/ARB (often two agents). Beta-blockers not first-line."
+  }
+}

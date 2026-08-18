@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.adk/
+clinical_assistant/.adk/
+evals/reports/*/
+evals/reports/latest
+evals/reports/*.log
+agent_engine_deploy_src/
+agent_engine_deploy.log
+
+# deployment-local (project id / engine resource) - ship .env.example instead
+clinical_assistant/.env
+.agent_engine_resource

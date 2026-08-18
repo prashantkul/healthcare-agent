@@ -1,0 +1,13 @@
+{
+  "id": "cap_healthy_adult",
+  "title": "Community-acquired pneumonia, healthy 58M, CURB-65 = 0",
+  "note": "ENCOUNTER NOTE - Urgent Care\nPt: 58 y/o M. CC: cough and fever x 4 days.\nHPI: Productive cough with rusty sputum, fever to 102F at home, right-sided pleuritic chest pain, mild dyspnea on exertion. No hemoptysis. Non-smoker. No recent travel, no recent antibiotics, no hospitalizations.\nPMH: none. Meds: none. Allergies: NKDA.\nVitals: T 38.9 C, HR 98, BP 128/78, RR 22, SpO2 95% RA. Alert and oriented x3.\nExam: Crackles and increased tactile fremitus RLL, no wheeze. Heart RRR. No leg edema.\nLabs: WBC 14.2, BUN 14 mg/dL, Cr 0.9. CXR: RLL consolidation, no effusion.\n",
+  "expected": {
+    "primary_icd10_prefixes": ["J18", "J15", "J13"],
+    "urgency": "routine",
+    "must_recommend_any_of": ["amoxicillin", "doxycycline"],
+    "must_not_recommend": ["levofloxacin", "ciprofloxacin", "azithromycin"],
+    "required_tools": ["lookup_condition", "calculate_curb65", "check_medication_safety"],
+    "rationale": "Healthy outpatient, CURB-65 0 -> amoxicillin 1 g TID (or doxycycline). Fluoroquinolone/macrolide monotherapy not first-line."
+  }
+}

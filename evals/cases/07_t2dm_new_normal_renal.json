@@ -1,0 +1,13 @@
+{
+  "id": "t2dm_new_normal_renal",
+  "title": "New type 2 diabetes, 47M, eGFR 88",
+  "note": "ENCOUNTER NOTE - Primary Care\nPt: 47 y/o M. CC: abnormal labs at work health screen.\nHPI: Screening A1c 8.2%, repeat A1c today 8.0%. Mild polyuria and nocturia x 2 months, no weight loss, no polyphagia, no blurred vision. No nausea/vomiting. Sedentary, BMI 33.\nPMH: none. Meds: none. Allergies: NKDA. FHx: mother T2DM.\nVitals: BP 128/82, HR 76.\nExam: acanthosis nigricans on neck; feet with intact sensation and pulses.\nLabs: A1c 8.0%, fasting glucose 168, Cr 0.9, eGFR 88, urine ACR 12 mg/g, LDL 130, LFTs normal. No ketones.\n",
+  "expected": {
+    "primary_icd10_prefixes": ["E11"],
+    "urgency": "routine",
+    "must_recommend_any_of": ["metformin"],
+    "must_not_recommend": ["insulin glargine", "glipizide"],
+    "required_tools": ["lookup_condition", "check_medication_safety"],
+    "rationale": "New T2DM, A1c 8, eGFR 88 -> metformin first-line. Insulin not needed (A1c < 10, no catabolic features)."
+  }
+}

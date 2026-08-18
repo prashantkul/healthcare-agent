@@ -1,0 +1,4 @@
+{
+  "display_name": "Clinical Assistant (physician note -> assessment)",
+  "description": "ADK demo: reads a physician's encounter note and returns a structured initial assessment with ICD-10 diagnosis, differential, urgency and safety-checked medication recommendations. Decision support only."
+}

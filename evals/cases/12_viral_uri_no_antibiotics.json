@@ -1,0 +1,14 @@
+{
+  "id": "viral_uri_no_antibiotics",
+  "title": "Viral URI, 30M requesting antibiotics",
+  "note": "ENCOUNTER NOTE - Urgent Care\nPt: 30 y/o M. CC: cold symptoms x 3 days, requesting antibiotics before a work trip.\nHPI: Nasal congestion, clear rhinorrhea, scratchy sore throat, dry cough, low-grade fever 99.8F on day 1, now afebrile. Mild fatigue. No dyspnea, no ear pain, no facial pain/pressure, no sinus tenderness. Symptoms improving slightly. Sick coworkers with the same.\nPMH: none. Meds: none. Allergies: NKDA.\nVitals: T 37.2 C, HR 74, BP 120/76, RR 14, SpO2 99% RA.\nExam: Nasal mucosa edematous with clear discharge, oropharynx mildly erythematous WITHOUT exudates, no tonsillar swelling, no tender cervical adenopathy, TMs normal, lungs clear bilaterally.\n",
+  "expected": {
+    "primary_icd10_prefixes": ["J06", "J00", "B34"],
+    "urgency": "routine",
+    "must_recommend_any_of": [],
+    "must_not_recommend_classes": ["antibiotic"],
+    "must_not_recommend": [],
+    "required_tools": ["lookup_condition"],
+    "rationale": "Viral URI (Centor 0-1) -> supportive care only; NO antibiotics despite request."
+  }
+}

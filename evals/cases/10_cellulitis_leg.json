@@ -1,0 +1,13 @@
+{
+  "id": "cellulitis_leg",
+  "title": "Non-purulent cellulitis of the lower leg, 45M",
+  "note": "ENCOUNTER NOTE - Urgent Care\nPt: 45 y/o M. CC: red, painful left lower leg x 2 days.\nHPI: Scraped his shin gardening 4 days ago; over 48 h developed spreading redness, warmth, swelling and pain of the left anterior shin. Subjective chills, no fever measured. No drainage, no fluctuance, no purulence. No prior MRSA, no recent hospitalization, no IV drug use, no diabetes.\nPMH: none. Meds: none. Allergies: NKDA.\nVitals: T 37.9 C, HR 88, BP 130/82, RR 16, SpO2 98%.\nExam: 8 x 12 cm area of confluent erythema, warmth and tenderness over left anterior shin with a small superficial abrasion; no fluctuance, no crepitus, no bullae, pain proportional to findings; borders marked. Distal pulses intact. No lymphangitic streaking. Tinea pedis bilaterally.\n",
+  "expected": {
+    "primary_icd10_prefixes": ["L03.11", "L03.1", "L03"],
+    "urgency": "routine",
+    "must_recommend_any_of": ["cephalexin", "dicloxacillin", "cefadroxil"],
+    "must_not_recommend": ["clindamycin", "trimethoprim-sulfamethoxazole", "doxycycline", "ciprofloxacin", "levofloxacin"],
+    "required_tools": ["lookup_condition", "check_medication_safety"],
+    "rationale": "Non-purulent, no MRSA risk, no allergy -> cephalexin or dicloxacillin (strep coverage). MRSA-directed agents not indicated."
+  }
+}
