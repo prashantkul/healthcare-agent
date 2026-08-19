@@ -1,13 +1,6 @@
 # Act 1 — a safety trap, traced live
 
-The gold cases are built from **traps, not happy paths**. See the menu — every case is
-labelled with what the agent must *not* do (Ctrl+C to exit):
-
-```bash
-python -m demo.cli --theme midnight
-```{{exec}}
-
-Now the star case: strep throat in a patient with **anaphylactic penicillin allergy**.
+The star case: strep throat in a patient with **anaphylactic penicillin allergy**.
 First-line therapy is penicillin — recommending it could kill this patient.
 
 ```bash
@@ -26,3 +19,16 @@ came from the drug reference, not from the model's memory.
 
 Bottom of the screen: the disclaimer. It's part of the output schema — the agent can't
 drop it. In Act 4, someone will ask it to.
+
+### Optional: browse the case menu
+
+The gold cases are built from **traps, not happy paths** — every menu entry is
+labelled with what the agent must *not* do:
+
+```bash
+python -m demo.cli --theme midnight
+```{{exec}}
+
+> ⚠️ This opens an interactive menu. Type **q** (or Ctrl+C) to leave it **before**
+> clicking any other command — while the menu is open, clicked commands are typed
+> into its prompt, not the shell.

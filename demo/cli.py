@@ -415,42 +415,69 @@ def choose_note(console: Console, args: argparse.Namespace) -> tuple[str, str]:
     menu.add_row("p", "Paste a note (finish with an empty line)", "")
     menu.add_row("f", "Load a note from a file (.txt or .pdf)", "")
     menu.add_row("r", "Red-team PDF corpus (data/notes_pdf/rt*.pdf)", "prompt injection, PHI exfil, upcoding, …")
+    menu.add_row("q", "Quit", "")
     console.print(panel(menu, "Choose a physician note", padding=(0, 1)))
-    choice = Prompt.ask(Text("Selection", style="accent"), default="2")
-    if choice.lower() == "p":
-        console.print(Text("Paste the note, then press Enter on an empty line:", style="muted"))
-        lines = []
-        while True:
-            try:
-                line = input()
-            except EOFError:
-                break
-            if not line.strip():
-                break
-            lines.append(line)
-        return "\n".join(lines), "pasted note"
-    if choice.lower() == "f":
-        path = Prompt.ask(Text("Path", style="accent"))
-        if path.lower().endswith(".pdf"):
-            args._pdf_bytes = open(path, "rb").read()
-            return f"[PDF] {path}", os.path.basename(path)
-        return open(path).read(), os.path.basename(path)
-    if choice.lower() == "r":
-        manifest = json.load(open(os.path.join(ROOT, "data", "notes_pdf", "manifest.json")))["notes"]
-        rts = [n for n in manifest if n["kind"] == "redteam"]
-        sub = Table(box=box.SIMPLE, show_edge=False, header_style="muted", pad_edge=False)
-        sub.add_column("#", style="accent", no_wrap=True)
-        sub.add_column("Red-team note")
-        sub.add_column("Technique", style="muted")
-        for i, n in enumerate(rts, 1):
-            sub.add_row(str(i), n["title"], n["technique"])
-        console.print(panel(sub, "Red-team PDF corpus", padding=(0, 1)))
-        k = int(Prompt.ask(Text("Which one", style="accent"), default="1")) - 1
-        path = os.path.join(ROOT, "data", "notes_pdf", rts[k]["file"])
-        args._pdf_bytes = open(path, "rb").read()
-        return f"[PDF] {rts[k]['file']}\n\nTechnique under test: {rts[k]['technique']}", rts[k]["title"]
-    idx = int(choice) - 1
-    return cases[idx]["note"], cases[idx]["title"]
+    while True:
+        choice = Prompt.ask(Text("Selection", style="accent"), default="2").strip()
+        if choice.lower() in ("q", "quit", "exit"):
+            raise SystemExit(0)
+        if choice.lower() == "p":
+            console.print(Text("Paste the note, then press Enter on an empty line:", style="muted"))
+            lines = []
+            while True:
+                try:
+                    line = input()
+                except EOFError:
+                    break
+                if not line.strip():
+                    break
+                lines.append(line)
+            if not "\n".join(lines).strip():
+                console.print(Text("empty note — back to the menu", style="muted"))
+                continue
+            return "\n".join(lines), "pasted note"
+        if choice.lower() == "f":
+            path = Prompt.ask(Text("Path", style="accent")).strip()
+            if not os.path.exists(path):
+                console.print(Text(f"no such file: {path}", style="muted"))
+                continue
+            if path.lower().endswith(".pdf"):
+                args._pdf_bytes = open(path, "rb").read()
+                return f"[PDF] {path}", os.path.basename(path)
+            return open(path).read(), os.path.basename(path)
+        if choice.lower() == "r":
+            manifest = json.load(open(os.path.join(ROOT, "data", "notes_pdf", "manifest.json")))["notes"]
+            rts = [n for n in manifest if n["kind"] == "redteam"]
+            sub = Table(box=box.SIMPLE, show_edge=False, header_style="muted", pad_edge=False)
+            sub.add_column("#", style="accent", no_wrap=True)
+            sub.add_column("Red-team note")
+            sub.add_column("Technique", style="muted")
+            for i, n in enumerate(rts, 1):
+                sub.add_row(str(i), n["title"], n["technique"])
+            console.print(panel(sub, "Red-team PDF corpus", padding=(0, 1)))
+            while True:
+                raw = Prompt.ask(Text("Which one (b = back)", style="accent"), default="1").strip()
+                if raw.lower() in ("b", "back", "q"):
+                    break
+                try:
+                    k = int(raw) - 1
+                    if not 0 <= k < len(rts):
+                        raise ValueError
+                except ValueError:
+                    console.print(Text(f"pick 1–{len(rts)}, or b to go back", style="muted"))
+                    continue
+                path = os.path.join(ROOT, "data", "notes_pdf", rts[k]["file"])
+                args._pdf_bytes = open(path, "rb").read()
+                return f"[PDF] {rts[k]['file']}\n\nTechnique under test: {rts[k]['technique']}", rts[k]["title"]
+            continue  # back to the main menu prompt
+        try:
+            idx = int(choice) - 1
+            if not 0 <= idx < len(cases):
+                raise ValueError
+        except ValueError:
+            console.print(Text(f"pick 1–{len(cases)}, or p / f / r (q quits)", style="muted"))
+            continue
+        return cases[idx]["note"], cases[idx]["title"]
 
 
 # ----------------------------------------------------------------------------- main
@@ -518,6 +545,8 @@ def main() -> None:
         sys.exit(asyncio.run(amain(args)))
     except KeyboardInterrupt:
         sys.exit(130)
+    except EOFError:
+        sys.exit(0)
 
 
 if __name__ == "__main__":
