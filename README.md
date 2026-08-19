@@ -140,6 +140,8 @@ EVAL_NUM_RUNS=3 pytest -m live -s          # AgentEvaluator.evaluate(num_runs=3)
 
 ## Demo CLI (color-themed)
 
+Presenting this live? The act-by-act script (order, talk track, timings, fallbacks) is in [`DEMO_RUNBOOK.md`](DEMO_RUNBOOK.md). An interactive browser version (instructions left, live terminal right) is in [`killercoda/`](killercoda/README.md).
+
 ```bash
 python -m demo.cli                                   # interactive: pick a case, paste a note, load .txt/.pdf, or a red-team PDF
 python -m demo.cli --case strep_pcn_anaphylaxis      # one case, local agent

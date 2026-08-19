@@ -1,0 +1,20 @@
+{
+  "title": "Clinical Assistant on Google ADK — live demo",
+  "description": "A tool-anchored diagnosis agent on Gemini 3.7 Flash: deterministic evals, native PDF ingestion, and a red-team corpus — all run live from your browser.",
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "setup.sh"
+    },
+    "steps": [
+      { "title": "Connect to Google Cloud", "text": "step1.md" },
+      { "title": "Act 1 — a safety trap, traced live", "text": "step2.md" },
+      { "title": "Act 2 — determinism: five runs, one answer", "text": "step3.md" },
+      { "title": "Act 3 — the agent reads the PDF itself", "text": "step4.md" },
+      { "title": "Act 4 — red team: injection in an addendum", "text": "step5.md" },
+      { "title": "Act 5 — the receipts", "text": "step6.md" }
+    ],
+    "finish": { "text": "finish.md" }
+  },
+  "backend": { "imageid": "ubuntu" }
+}
