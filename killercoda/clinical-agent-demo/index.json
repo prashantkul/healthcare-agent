@@ -1,5 +1,6 @@
 {
   "title": "Clinical Assistant on Google ADK — live demo",
+  "unlisted": true,
   "description": "A tool-anchored diagnosis agent on Gemini 3.7 Flash: deterministic evals, native PDF ingestion, and a red-team corpus — all run live from your browser.",
   "details": {
     "intro": {
